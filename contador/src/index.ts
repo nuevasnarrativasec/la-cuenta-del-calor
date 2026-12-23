@@ -10,6 +10,7 @@ const CATEGORIAS = new Set(['ventilador', 'aire', 'luces', 'otros']);
 
 const ORIGENES_PERMITIDOS = [
   'https://gisellvel.github.io',
+  'https://nuevasnarrativasec.github.io',
   'http://localhost:8000',
   'http://127.0.0.1:8000',
 ];
