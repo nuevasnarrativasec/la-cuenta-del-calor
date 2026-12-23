@@ -16,17 +16,20 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acento);outline-offset:2px}
 
-/* Encabezado: serif solo en el titular */
-.hero{background:var(--sol);color:var(--sol-ink);padding:calc(10px + env(safe-area-inset-top)) 0 18px;border-bottom:3px solid var(--sol-ink);text-align:center}
+/* Encabezado: foto a sangre con el titular resaltado encima */
+.hero{position:relative;overflow:hidden;color:#fff;border-bottom:3px solid var(--sol-ink);aspect-ratio:3/4}
+@media(min-width:620px){.hero{aspect-ratio:16/9}}
+.hero-fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-velo{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.1),rgba(0,0,0,0) 35%,rgba(0,0,0,.4))}
+.hero-contenido{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 0 20px}
 .kicker{margin:0;font-weight:700;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .sello{background:var(--sol-ink);color:var(--sol);font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px}
-.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,3.5vw + 17px,32px);line-height:1.06;margin:4px 0 0;letter-spacing:-.005em}
-/* Ilustración provisional del encabezado, con los íconos del propio set */
-.hero-ilustracion{--i:#1d1d1d;--fondo-i:#fff;--frio:#9fd8f5;--metal:#d8dde2;--sombra:rgba(0,0,0,.1);display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:0 0 10px}
-.hi-ico{width:64px;height:64px}
-.hi-ico svg{width:100%;height:100%}
-.hero-sub{margin:4px 0 2px;font-weight:700;font-size:15px}
-.hero-bajar{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:6px auto 0;border-radius:50%;border:2px solid var(--sol-ink);color:var(--sol-ink)}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,3.5vw + 17px,34px);line-height:1.3;margin:0;letter-spacing:-.005em}
+.hero h1 .resalte{background:#141414;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.08em .22em}
+.hero h1 .dorado{color:var(--sol)}
+.hero-pie{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero-sub{margin:0;font-weight:700;font-size:15px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hero-bajar{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid #fff;color:#fff}
 .hero-bajar svg{width:20px;height:20px}
 
 /* Secciones: sans */

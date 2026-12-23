@@ -7,9 +7,6 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
 
 {
   const $ = (id) => document.getElementById(id);
-  // Ilustración del encabezado: provisional con los íconos del propio set, a la espera de la ilustración final.
-  const heroIlus = $('hero-ilustracion');
-  if (heroIlus) heroIlus.innerHTML = ['vent_pie', 'split', 'luces_led'].map((k) => `<span class="hi-ico">${ICONOS[k]}</span>`).join('');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const soles = (n) => (n === null || n === undefined || Number.isNaN(n) ? '—' : `S/ ${n.toFixed(2)}`);
   const rango = (a, b) => (Math.abs(a - b) < 0.005 ? soles(a) : `${soles(a)} a ${soles(b)}`);
