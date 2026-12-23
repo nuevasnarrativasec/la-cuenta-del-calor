@@ -52,7 +52,7 @@ button{cursor:pointer}
   line-height:1.3;
   margin:0;
   letter-spacing:-.005em;
-          max-width: 90%;
+          max-width: 42%;
 }
 .hero h1 .resalte{background:#141414;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.08em .22em}
 .hero h1 .dorado{color:var(--sol)}
