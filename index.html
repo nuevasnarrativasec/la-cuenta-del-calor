@@ -107,5 +107,18 @@
   <p>Estimación con tarifas residenciales BT5B vigentes. No reemplaza tu recibo ni incluye deudas, intereses o redondeos.</p>
 </footer>
 <script type="module" src="ui/app.js"></script>
+<script>
+// Avisa la altura real al documento que la embebe en un iframe, para que ese iframe se ajuste sin scroll propio.
+if (window.self !== window.top) {
+  (function () {
+    var enviar = function () {
+      window.parent.postMessage({ cdc: 'altura', valor: document.documentElement.scrollHeight }, '*');
+    };
+    new ResizeObserver(enviar).observe(document.body);
+    window.addEventListener('load', enviar);
+    enviar();
+  })();
+}
+</script>
 </body>
 </html>
