@@ -1,6 +1,6 @@
 # La cuenta del calor: versión de prueba en GitHub Pages
 
-Esta carpeta es la web completa del prototipo. No necesita servidor propio, compilación ni base de datos: todo el cálculo ocurre en el teléfono de quien la usa y nada se envía a ningún lado.
+Esta carpeta es la web completa del prototipo. No necesita servidor propio, compilación ni base de datos: todo el cálculo ocurre en el teléfono de quien la usa. Lo único que sale del teléfono es un aviso anónimo de uso (sin cookies ni datos personales) hacia un contador propio en Cloudflare — ver `contador/README.md`.
 
 ## Qué contiene
 

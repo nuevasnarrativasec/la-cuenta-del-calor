@@ -18,6 +18,21 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js';
   const fechaTxt = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'set', 'oct', 'nov', 'dic'][m - 1]} ${y}`; };
   const hoyLocal = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
+  // Contador propio de uso (sin cookies ni datos personales). Ver contador/README.md.
+  const CONTADOR_URL = 'https://la-cuenta-del-calor-contador.nuevasnarrativas-ec.workers.dev';
+  const categoriasContadas = new Set();
+  function registrarUso(categoria) {
+    if (categoria) {
+      if (categoriasContadas.has(categoria)) return;
+      categoriasContadas.add(categoria);
+    }
+    fetch(`${CONTADOR_URL}/hit`, {
+      method: 'POST', mode: 'cors', keepalive: true,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ categoria: categoria ?? null }),
+    }).catch(() => {});
+  }
+
   let D = null;
   let S = null;
   let ultimo = null;
@@ -532,6 +547,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js';
     S.equipos.push(nuevoEquipo(id, categoria, tipo));
     renderMosaicos();
     recalcular();
+    registrarUso(categoria);
     const nuevo = S.equipos.find((e) => e.mosaico === id);
     if (nuevo) {
       if (categoria === 'otros') $('mas-aparatos').open = true;
@@ -608,6 +624,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js';
     renderMosaicos();
     enlazar();
     recalcular();
+    registrarUso(null);
   }
 
   const hot = window.claude?.hot;
