@@ -279,8 +279,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
     const unidades = porUnidad(e) ? `<div class="unidades" role="group" aria-label="Horas al día de cada unidad">${unidadesHoras(e).map((h, i) => `<label class="campo">Unidad ${i + 1}<input type="number" id="${id(`u${i}`)}" data-k="horaUnidad" data-i="${i}" min="0" max="24" step="0.5" inputmode="decimal" value="${h}"></label>`).join('')}</div>` : '';
     const distintas = e.cantidad > 1 && e.entrada !== 'etiqueta' ? `<label class="distintas"><input type="checkbox" id="${id('dist')}" data-k="distintas"${e.distintas ? ' checked' : ''}> Usan distintas horas al día</label>` : '';
     const separar = e.cantidad > 1 ? `<button type="button" class="texto separar" data-accion="separar">¿Tienen distinta potencia? Pon cada uno por separado</button>` : '';
-    const horas = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<div class="control control-horas"><span class="et" id="${id('hl')}">Horas/día</span><output data-out="horas">${horasTxt(e.horasDia)}</output></div>`;
-    const rango = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<input type="range" id="${id('h')}" data-k="horasDia" min="0" max="24" step="0.5" value="${e.horasDia}" aria-labelledby="${id('hl')}">`;
+    const horas = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<div class="control control-horas"><div class="horas-cab"><span class="et" id="${id('hl')}">Horas/día</span><output data-out="horas">${horasTxt(e.horasDia)}</output></div><input type="range" id="${id('h')}" data-k="horasDia" min="0" max="24" step="0.5" value="${e.horasDia}" aria-labelledby="${id('hl')}"></div>`;
     const luces = e.categoria === 'luces' ? `<p class="nota" data-out="luces"></p>` : '';
     const metodo = ents.length > 1 ? `<label class="campo">Cómo conoces su consumo<select id="${id('ent')}" data-k="entrada">${ents.map(([k, t]) => `<option value="${k}"${k === e.entrada ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` : '';
     const fechas = e.categoria === 'luces' ? `<div class="fila2"><label class="campo">Desde<input type="date" id="${id('ld')}" data-k="lucesDesde" value="${esc(e.lucesDesde)}"></label><label class="campo">Hasta<input type="date" id="${id('lh')}" data-k="lucesHasta" value="${esc(e.lucesHasta)}"></label></div>` : '';
@@ -291,7 +290,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
         <div class="control"><span class="et">Cantidad</span><div class="spin"><output data-out="cant">${e.cantidad}</output><span class="spin-btns"><button type="button" data-accion="mas-cant" aria-label="Uno más"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-accion="menos-cant" aria-label="Uno menos"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></div>
         ${horas}
       </div>
-      ${rango}${distintas}${unidades}${separar}
+      ${distintas}${unidades}${separar}
       <div class="potencia">${bloquePotencia(e)}${luces}</div>
       <details class="ajustes"><summary>Más ajustes</summary>
         ${metodo}${fechas}
