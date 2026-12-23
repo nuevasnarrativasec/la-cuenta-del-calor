@@ -75,6 +75,7 @@ h2{font-size:21px;line-height:1.2;font-weight:800;margin:0}
 .confirmar-botones button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--tarjeta);font-weight:700}
 #si-reiniciar{background:var(--ink);color:var(--bg)}
 .micro{color:var(--suave);font-size:14px;margin:2px 0 10px}
+.consejos-sec>.micro{text-decoration:underline;text-underline-offset:3px}
 .micro-mano{display:flex;align-items:flex-start;justify-content:center;gap:6px;text-align:center}
 .mano{flex:none;width:16px;height:auto;margin-top:1px;opacity:.7}
 .pregunta{font-size:17px;font-weight:800;margin:0 0 8px}
@@ -201,14 +202,12 @@ button.pastilla{min-height:44px;text-decoration:underline;text-underline-offset:
 .secundarias{padding-top:14px;padding-bottom:6px}
 .secundarias details{border-top:1px solid var(--linea)}
 .secundarias details:last-child{border-bottom:1px solid var(--linea)}
-.secundarias summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 28px 4px 0;position:relative}
+.secundarias summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:14px 4px;position:relative}
 .secundarias summary::-webkit-details-marker{display:none}
-.secundarias summary::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--sol);outline:1px solid var(--sol-ink)}
-.secundarias summary span{font-weight:700;font-size:14px;color:var(--suave)}
+.secundarias summary span{font-weight:700;font-size:19px;color:var(--ink)}
 .secundarias summary small{display:none}
-.secundarias details[open]>summary span{color:var(--ink)}
-.secundarias summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--suave)}
-.secundarias details[open]>summary::after{content:"−"}
+.secundarias summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin-right:4px}
+.secundarias details[open]>summary::after{transform:rotate(-135deg)}
 .secundarias .panel{font-size:14px;color:var(--suave)}
 .secundarias .panel b,.secundarias .panel a{color:var(--ink)}
 .panel{padding:2px 0 14px;font-size:15px}
