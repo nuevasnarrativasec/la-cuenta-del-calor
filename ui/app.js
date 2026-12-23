@@ -7,6 +7,8 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
 
 {
   const $ = (id) => document.getElementById(id);
+  // Ícono decorativo de "toca/desliza", para las instrucciones de la sección de aparatos.
+  const MANO = '<img class="mano" src="img/icon-clic.png" alt="">';
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const soles = (n) => (n === null || n === undefined || Number.isNaN(n) ? '—' : `S/ ${n.toFixed(2)}`);
   const rango = (a, b) => (Math.abs(a - b) < 0.005 ? soles(a) : `${soles(a)} a ${soles(b)}`);
@@ -229,7 +231,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
     $('categorias').innerHTML = CATEGORIAS.map((c) => `<button type="button" class="cat" data-categoria="${c.id}" aria-expanded="${S.abiertas.includes(c.id)}" aria-controls="panel-${c.id}">${ICONOS[c.icono]}<span>${esc(c.nombre)}</span>${cuenta(c.id) ? `<span class="cuenta" aria-label="${cuenta(c.id)} elegidos">${cuenta(c.id)}</span>` : ''}</button>`).join('');
     $('paneles').innerHTML = CATEGORIAS.filter((c) => S.abiertas.includes(c.id)).map((c) => {
       const g = MOSAICOS.find((x) => x.grupo === c.grupo);
-      return `<div class="panel-cat" id="panel-${c.id}"><p class="titulo">${esc(c.nombre)}: ¿cuáles tienes?</p><div class="mosaico">${g.items.map((m) => `
+      return `<div class="panel-cat" id="panel-${c.id}"><p class="titulo">${esc(c.nombre)}: ¿cuáles tienes?</p><p class="micro micro-mano">${MANO}Desliza y selecciona</p><div class="mosaico">${g.items.map((m) => `
         <button type="button" class="tile" data-mosaico="${m.id}" aria-pressed="${activo(m.id)}">${ICONOS[m.id]}<span>${esc(m.nombre)}</span></button>`).join('')}</div><div class="tarjetas" id="tarjetas-${c.id}"></div></div>`;
     }).join('');
     $('otros').innerHTML = OTROS.map(([t, n]) => `<button type="button" class="chip" data-otro="${t}" aria-pressed="${activo(`otro:${t}`)}">${esc(n)}</button>`).join('');
@@ -251,7 +253,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
         }
         return `<div class="ref"><span>Potencia: <b>${info.ref.potenciaW} W</b> · referencia genérica de Osinergmin</span><button type="button" class="texto" data-accion="usar-mia">Poner la de mi equipo</button></div>`;
       case 'potencia':
-        return `<label class="linea-campo">Potencia en vatios (W)<input type="number" id="eq${e.uid}-w" data-k="potenciaW" min="0" step="any" inputmode="decimal" placeholder="Ej. ${e.categoria === 'aire' ? '1085' : e.categoria === 'luces' ? '24' : '45'}" value="${esc(e.potenciaW)}"></label>
+        return `<label class="campo">Potencia en vatios (W)<input type="number" id="eq${e.uid}-w" data-k="potenciaW" min="0" step="any" inputmode="decimal" placeholder="Ej. ${e.categoria === 'aire' ? '1085' : e.categoria === 'luces' ? '24' : '45'}" value="${esc(e.potenciaW)}"></label>
           <p class="nota">${esc(ayuda)}${otraRef ? ' <button type="button" class="texto" data-accion="usar-ref">Usar la referencia</button>' : ''}${e.categoria === 'aire' ? ' ¿No la encuentras? Abre “Más ajustes”.' : ''}</p>${valid}`;
       case 'medido':
         return `<label class="campo">kWh por hora de uso<input type="number" id="eq${e.uid}-kwhh" data-k="kWhPorHora" min="0" step="0.01" inputmode="decimal" value="${esc(e.kWhPorHora)}"></label><p class="nota">Medido con un medidor de enchufe.</p>${valid}`;
@@ -277,7 +279,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
     const unidades = porUnidad(e) ? `<div class="unidades" role="group" aria-label="Horas al día de cada unidad">${unidadesHoras(e).map((h, i) => `<label class="campo">Unidad ${i + 1}<input type="number" id="${id(`u${i}`)}" data-k="horaUnidad" data-i="${i}" min="0" max="24" step="0.5" inputmode="decimal" value="${h}"></label>`).join('')}</div>` : '';
     const distintas = e.cantidad > 1 && e.entrada !== 'etiqueta' ? `<label class="distintas"><input type="checkbox" id="${id('dist')}" data-k="distintas"${e.distintas ? ' checked' : ''}> Usan distintas horas al día</label>` : '';
     const separar = e.cantidad > 1 ? `<button type="button" class="texto separar" data-accion="separar">¿Tienen distinta potencia? Pon cada uno por separado</button>` : '';
-    const horas = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<div class="control"><span class="et" id="${id('hl')}">Horas/día</span><div class="paso-num"><button type="button" data-accion="menos-h" aria-label="Media hora menos">−</button><output data-out="horas">${horasTxt(e.horasDia)}</output><button type="button" data-accion="mas-h" aria-label="Media hora más">+</button></div></div>`;
+    const horas = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<div class="control control-horas"><span class="et" id="${id('hl')}">Horas/día</span><output data-out="horas">${horasTxt(e.horasDia)}</output></div>`;
     const rango = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<input type="range" id="${id('h')}" data-k="horasDia" min="0" max="24" step="0.5" value="${e.horasDia}" aria-labelledby="${id('hl')}">`;
     const luces = e.categoria === 'luces' ? `<p class="nota" data-out="luces"></p>` : '';
     const metodo = ents.length > 1 ? `<label class="campo">Cómo conoces su consumo<select id="${id('ent')}" data-k="entrada">${ents.map(([k, t]) => `<option value="${k}"${k === e.entrada ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` : '';
@@ -286,7 +288,7 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
       <div class="cab"><div class="ilus">${iconoDe(e)}</div><div><h3>${esc(nombreDe(e))}</h3><div class="acciones-tarjeta"><button type="button" class="quitar" data-accion="quitar">Quitar</button><button type="button" class="quitar" data-accion="duplicar">+ Otro de distinta potencia</button></div></div><div class="costo" data-out="costo"></div></div>
       ${variantes}${capacidades}
       <div class="controles">
-        <div class="control"><span class="et">Cantidad</span><div class="paso-num"><button type="button" data-accion="menos-cant" aria-label="Uno menos">−</button><output data-out="cant">${e.cantidad}</output><button type="button" data-accion="mas-cant" aria-label="Uno más">+</button></div></div>
+        <div class="control"><span class="et">Cantidad</span><div class="spin"><output data-out="cant">${e.cantidad}</output><span class="spin-btns"><button type="button" data-accion="mas-cant" aria-label="Uno más"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 5l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" data-accion="menos-cant" aria-label="Uno menos"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div></div>
         ${horas}
       </div>
       ${rango}${distintas}${unidades}${separar}

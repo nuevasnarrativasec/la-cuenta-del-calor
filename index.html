@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,800&family=Archivo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="ui/estilos.css?v=202612231320">
+<link rel="stylesheet" href="ui/estilos.css?v=202612231352">
 </head>
 <body>
 <header class="hero">
@@ -32,7 +32,7 @@
       <p id="confirmar-txt">¿Borrar todos los aparatos y datos ingresados?</p>
       <div class="confirmar-botones"><button type="button" id="si-reiniciar">Sí, borrar todo</button><button type="button" id="no-reiniciar">Cancelar</button></div>
     </div>
-    <p class="micro">Toca una categoría y elige tus aparatos. Puedes sumar varios.</p>
+    <p class="micro micro-mano"><img class="mano" src="img/icon-clic.png" alt="">Toca una categoría y elige tus aparatos. Puedes sumar varios.</p>
     <div class="categorias" id="categorias"></div>
     <div id="paneles"></div>
     <details class="mas" id="mas-aparatos">
@@ -91,7 +91,7 @@
 <footer class="ancho pie">
   <p>Estimación con tarifas residenciales BT5B vigentes. No reemplaza tu recibo ni incluye deudas, intereses o redondeos.</p>
 </footer>
-<script type="module" src="ui/app.js?v=202612231320"></script>
+<script type="module" src="ui/app.js?v=202612231352"></script>
 <script>
 // Avisa la altura real al documento que la embebe en un iframe, para que ese iframe se ajuste sin scroll propio.
 if (window.self !== window.top) {
