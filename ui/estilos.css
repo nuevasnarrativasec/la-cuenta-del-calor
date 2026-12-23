@@ -64,9 +64,9 @@ button{cursor:pointer}
 /* Secciones: sans */
 .momento{padding-top:16px}
 h2{font-size:21px;line-height:1.2;font-weight:800;margin:0}
-.titulo-fila{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;    margin-bottom: 10px;}
-.titulo-fila h2{text-align:center;width:100%}
-.titulo-fila .reiniciar{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.titulo-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.titulo-fila h2{flex:1;text-align:center}
+.titulo-fila .reiniciar{flex:none}
 .reiniciar{min-height:44px;padding:4px 14px;border:2px solid var(--linea);border-radius:99px;background:var(--tarjeta);font-weight:700;font-size:14px}
 .confirmar{margin:8px 0 4px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--hueco)}
 .confirmar p{margin:0 0 8px;font-weight:700;font-size:15px}
