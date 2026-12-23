@@ -155,7 +155,7 @@ input:focus{border-color:var(--ink)}
 @media(min-width:480px){.fila2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Empresa compacta */
-.empresa-fila{padding-top:28px;text-align:center}
+.empresa-fila{padding-top:34px;text-align:center}
 .empresa-fila .pregunta{font-size:22px;margin:0 0 14px}
 .segmentos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--tarjeta)}
 .segmentos button{min-height:48px;border:0;border-radius:0;background:transparent;font-weight:700;font-size:16px}
@@ -230,7 +230,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 .pie{color:var(--suave);font-size:13px;padding-top:16px;padding-bottom:24px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* Consejos de ahorro: tarjetas compactas con ícono */
-.consejos-sec{margin:22px auto 6px}
+.consejos-sec{margin:34px auto 6px}
 .consejos-sec h2{margin-bottom:10px}
 .consejos{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:520px){.consejos{grid-template-columns:1fr 1fr}}
