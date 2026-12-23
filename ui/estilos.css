@@ -22,9 +22,7 @@ button{cursor:pointer}
   color:#fff;
   background:var(--sol-ink);
   border-bottom:3px solid var(--sol-ink);
-  aspect-ratio:3/4;
-  height: 500px;
-  margin: 0 auto;
+  height:min(500px,133.3vw);
 }
 
 /** fonts **/
