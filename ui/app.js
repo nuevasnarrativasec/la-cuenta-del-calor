@@ -360,16 +360,18 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
 
   function filas(r) {
     const g = r.modo === 'con_recibo' ? r.g.proyeccion : r.g;
-    const max = Math.max(...g.porEquipo.filter((p) => !p.error).map((p) => p.kWh), 0.0001);
     return `<ul class="filas">${g.porEquipo.map((p) => {
       const e = S.equipos.find((x) => String(x.uid) === p.id);
       if (!e) return '';
       const pm = r.gMin?.porEquipo?.find((x) => x.id === p.id);
       const monto = p.error ? `<button type="button" class="texto" data-accion-global="completar" data-uid-completar="${e.uid}">Completar</button>` : r.estado === 'sin_empresa' ? kwh(p.kWh) : r.modo === 'con_recibo' ? (r.g.proyeccion.desglose ? montoHero(p.costoEnergia, p.costoEnergia) : 'Sin estimación') : corto(pm?.gastoMin ?? p.gastoMin, p.gastoMax);
       const detalle = `${e.cantidad > 1 ? `${e.cantidad} × ` : ''}${e.entrada === 'etiqueta' ? 'según etiqueta' : porUnidad(e) ? 'horas distintas' : `${horasTxt(e.horasDia)} h al día`} · ${p.dias} días`;
-      return `<li data-uid="${e.uid}"><div class="mini">${iconoDe(e)}</div>
-        <div class="nom">${esc(nombreDe(e))}<small>${esc(detalle)}${p.ilustrativo ? ' · referencia' : ''}</small><div class="barra-mini"><i style="width:${((p.kWh / max) * 100).toFixed(1)}%"></i></div></div>
-        <div class="der"><b>${monto}</b>${e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<span class="mini-h"><button type="button" data-accion="menos-h" aria-label="Media hora menos de ${esc(nombreDe(e))}">−</button><span>${horasTxt(e.horasDia)} h</span><button type="button" data-accion="mas-h" aria-label="Media hora más de ${esc(nombreDe(e))}">+</button></span>`}</div></li>`;
+      const deslizador = e.entrada === 'etiqueta' || porUnidad(e) ? '' : `<div class="fila-rango"><input type="range" data-k="horasDia" min="0" max="24" step="0.5" value="${e.horasDia}" aria-label="Horas al día de ${esc(nombreDe(e))}"><output>${horasTxt(e.horasDia)} h</output></div>`;
+      return `<li data-uid="${e.uid}">
+        <div class="fila-cab"><div class="fila-id"><div class="mini">${iconoDe(e)}</div><span class="nom">${esc(nombreDe(e))}</span></div><b class="precio">${monto}</b></div>
+        <p class="detalle">${esc(detalle)}${p.ilustrativo ? ' · referencia' : ''}</p>
+        ${deslizador}
+      </li>`;
     }).join('')}</ul>`;
   }
 
@@ -664,8 +666,6 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
           return;
         }
       }
-      if (a === 'mas-h') e.horasDia = Math.min(24, e.horasDia + 0.5);
-      if (a === 'menos-h') e.horasDia = Math.max(0, e.horasDia - 0.5);
       recalcular();
     });
     $('m1').addEventListener('input', (ev) => {
@@ -686,6 +686,18 @@ import { ICONOS, MOSAICOS, OTROS } from './iconos.js?v=202612231725';
       recalcular();
     });
     $('sumar-otro').addEventListener('click', () => { $('m1').scrollIntoView?.({ block: 'start' }); $('categorias').querySelector('.cat')?.focus({ preventScroll: true }); });
+    // El rango de horas en el desglose se refleja de inmediato en su etiqueta, y recalcula el monto al soltar.
+    $('resultado').addEventListener('input', (ev) => {
+      const t = ev.target;
+      if (t.dataset.k !== 'horasDia') return;
+      const li = t.closest('[data-uid]');
+      const e = li && S.equipos.find((x) => x.uid === Number(li.dataset.uid));
+      if (!e) return;
+      e.horasDia = Number(t.value);
+      const out = t.nextElementSibling;
+      if (out) out.textContent = `${horasTxt(e.horasDia)} h`;
+    });
+    $('resultado').addEventListener('change', (ev) => { if (ev.target.dataset.k === 'horasDia') recalcular(); });
     // Mientras se escribe en un campo, la barra se oculta para no tapar lo que se edita.
     const esCampo = (el) => el?.matches?.('input[type=number], input[type=date], select');
     document.addEventListener('focusin', (ev) => { if (esCampo(ev.target)) { editando = true; actualizarBarra(); } });
