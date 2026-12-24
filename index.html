@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex">
-<title>Calculadora de gasto eléctrico de verano</title>
+  <meta name="robots" content="noindex">  
 <meta name="claude:search" content="Calculadora editorial móvil que estima cuánto dinero adicional cuesta usar ventiladores, aire acondicionado y luces navideñas en un hogar de Lima, con las tarifas residenciales de Luz del Sur y Pluz. El lector elige una categoría (ventiladores, aire acondicionado o luces navideñas), toca los aparatos ilustrados y ajusta cantidades y horas justo debajo, elige su distribuidora y ve el gasto en soles en grande, con desglose editable. Estilo de especial periodístico con banda amarilla, titulares con serifa e ilustraciones de ventiladores, aires y foquitos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600;6..72,800&family=Archivo:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="ui/estilos.css?v=202612232420">
+<link rel="stylesheet" href="/ui/estilos.css?v=202612232420">
 </head>
 <body>
 <header class="hero">
   <picture>
     <source media="(min-width:641px)" srcset="img/bg-portada-desktop.jpg">
-    <img class="hero-fondo" src="img/bg-portada.jpg" alt="" aria-hidden="true">
+    <img class="hero-fondo" src="https://nuevasnarrativasec.github.io/la-cuenta-del-calor/img/bg-portada.jpg" alt="" aria-hidden="true">
   </picture>
   <div class="hero-velo" aria-hidden="true"></div>
   <div class="ancho hero-contenido">
@@ -35,7 +34,7 @@
       <p id="confirmar-txt">¿Borrar todos los aparatos y datos ingresados?</p>
       <div class="confirmar-botones"><button type="button" id="si-reiniciar">Sí, borrar todo</button><button type="button" id="no-reiniciar">Cancelar</button></div>
     </div>
-    <p class="micro micro-mano"><img class="mano" src="img/icon-clic.png" alt="">Toca una categoría y elige tus aparatos. Puedes sumar varios.</p>
+    <p class="micro micro-mano"><img class="mano" src="https://nuevasnarrativasec.github.io/la-cuenta-del-calor/img/icon-clic.png" alt="">Toca una categoría y elige tus aparatos. Puedes sumar varios.</p>
     <div class="categorias" id="categorias"></div>
     <div id="paneles"></div>
     <details class="mas" id="mas-aparatos">
@@ -94,7 +93,21 @@
 <footer class="ancho pie">
   <p>Estimación con tarifas residenciales BT5B vigentes. No reemplaza tu recibo ni incluye deudas, intereses o redondeos.</p>
 </footer>
-<script type="module" src="ui/app.js?v=202612232130"></script>
+
+
+<div class="main-footer">
+        <div class="ctn-footer">
+            <img src="https://obituario-2026.nuevasnarrativas-ec.workers.dev/img/logo-comercio-footer.png" alt="el comercio" width="100%">
+            <ul>
+                <li>
+                    <a href="https://elcomercio.pe/nuevas-narrativas/" target="_blank">
+                        <img src="https://papa-leon-visita-2026.nuevasnarrativas-ec.workers.dev/img/btn-nn.png" alt="Nuevas Narrativas" class="btn-nn">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+<script type="module" src="https://nuevasnarrativasec.github.io/la-cuenta-del-calor/ui/app.js?v=202612232130"></script>
 <script>
 // Avisa la altura real al documento que la embebe en un iframe, para que ese iframe se ajuste sin scroll propio.
 if (window.self !== window.top) {

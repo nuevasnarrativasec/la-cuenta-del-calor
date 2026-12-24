@@ -8,7 +8,7 @@
 @supports not (color:light-dark(#000,#fff)){:root{color-scheme:light;--bg:#ffffff;--ink:#141414;--suave:#545454;--linea:#dcdcdc;--tarjeta:#ffffff;--hueco:#f4f4f2;--acento:#c8341b;--i:#1d1d1d;--frio:#9fd8f5;--metal:#d8dde2;--fondo-i:#ffffff;--sombra:rgba(0,0,0,.08)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:12px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);overflow-x:clip;padding-bottom:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans);overflow-x:clip;padding-bottom:0}
 .ancho{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 button,input,select{font:inherit;color:inherit}
@@ -223,7 +223,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
 #fuentes a,#metodo a{color:inherit}
 
 /* Barra inferior compacta */
-.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);text-decoration:none;padding:8px max(16px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;transition:transform .2s}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--ink);color:var(--bg);text-decoration:none;padding:8px max(16px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:52px;transition:transform .2s; display: none;}
 .barra.oculta{transform:translateY(110%)}
 .barra-et{font-size:13px}
 .barra b{font-family:var(--serif);font-size:21px;line-height:1;flex:1}
@@ -274,3 +274,32 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}
   .filas .precio{text-align:left}
 
 }
+
+
+
+.main-footer{
+    background-color: #000;
+    padding: 40px 0;
+}
+    .ctn-footer{
+        text-align: center;
+    }
+        .ctn-footer img{
+            display: block;
+            margin: 10px auto 30px;
+            max-width: 140px;
+        }
+        .ctn-footer ul{
+            list-style: none;
+            padding: 0;
+        }
+            .ctn-footer ul li{
+                color: #fff;
+            }
+                .ctn-footer ul li p{
+                    font: 1rem/1.3 "Roboto", sans-serif;
+                    font-weight: 400;
+                }
+                .ctn-footer ul li p span{
+                    font-weight: 800;
+                }
